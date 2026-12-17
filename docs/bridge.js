@@ -27,7 +27,7 @@ function incoming(){
   ;({key,plan}=JSON.parse(decodeURIComponent(raw)))
   if(!/^[a-f0-9-]{36}$/.test(key)||typeof plan.name!=='string'||typeof plan.dates!=='string'||!Array.isArray(plan.items)||!plan.items.every(a=>Array.isArray(a)&&a.length===3&&a.every(v=>typeof v==='string')))throw Error()
  }catch{alert('Invalid schedule. Please reopen your trip on GitHub Pages.');return false}
- $('planner').hidden=true;$('trips').hidden=true
+ $('planner').hidden=true;$('home').hidden=false;$('trips').hidden=true
  $('home').innerHTML='<div class="box guest" id="leftBridge"></div>'
  $('left').remove()
  $('leftBridge').id='left'

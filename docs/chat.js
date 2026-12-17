@@ -69,7 +69,7 @@ function boot(){
  let id=location.hash.slice(1)||ret?.id
  if(id&&/^[a-f0-9-]{36}$/.test(id)){
  history.replaceState(null,'','#'+id)
- $('planner').hidden=true;$('trips').hidden=true
+ $('planner').hidden=true;$('home').hidden=false;$('trips').hidden=true
  $('home').innerHTML='<div class="box guest" id=room></div>'
  document.querySelector('header button').onclick=()=>location.assign('/plan.html?new=1')
  enter(id);return
